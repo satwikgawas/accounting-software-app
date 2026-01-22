@@ -1,0 +1,28 @@
+<div class="p-6">
+  <h1 class="text-2xl font-bold mb-6">Profit & Loss Report</h1>
+  <div class="bg-white rounded-xl shadow p-6 max-w-xl">
+    <div class="flex justify-between border-b pb-3 mb-4">
+      <span class="font-medium">Total Income</span>
+      <span class="text-green-600 font-bold"> ₹{{ accountingService.totalIncome() }}</span>
+    </div>
+    <div class="flex justify-between border-b pb-3 mb-4">
+      <span class="font-medium">Total Expense</span>
+      <span class="text-red-600 font-bold"> ₹{{ accountingService.totalExpense() }}</span>
+    </div>
+    <div class="flex justify-between text-lg">
+      <span class="font-semibold">
+        @if (accountingService.profit()) {
+          Net Profit
+        } @else {
+          Net Loss
+        }
+      </span>
+
+      @if (accountingService.profit()) {
+        <span class="text-green-700 font-bold"> ₹{{ accountingService.profit() }}</span>
+      } @else {
+        <span class="text-red-700 font-bold"> ₹{{ accountingService.profit() }}</span>
+      }
+    </div>
+  </div>
+</div>

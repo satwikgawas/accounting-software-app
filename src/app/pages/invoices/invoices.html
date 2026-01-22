@@ -1,0 +1,62 @@
+<div class="p-6">
+  <h1 class="text-2xl font-bold mb-6">Invoices</h1>
+  <!-- Add/Edit Form -->
+  <div class="bg-white p-5 rounded-xl shadow mb-8">
+    <h2 class="font-semibold mb-4">
+      @if (editMode) {
+        Edit Invoice
+      } @else {
+        Create Invoice
+      }
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <input
+        type="text"
+        placeholder="Client Name"
+        [(ngModel)]="clientName"
+        class="border px-3 py-2 rounded"
+      />
+      <input
+        type="number"
+        placeholder="Amount"
+        [(ngModel)]="amount"
+        class="border px-3 py-2 rounded"
+      />
+      @if (!editMode) {
+        <button (click)="addInvoice()" class="bg-blue-600 text-white rounded px-4 py-2">Add</button>
+      } @else {
+        <button (click)="updateInvoice()" class="bg-green-600 text-white rounded px-4 py-2">
+          Update
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Read Table -->
+  <div class="bg-white rounded-xl shadow p-5">
+    <h2 class="font-semibold mb-4">Invoice List</h2>
+    <table class="w-full">
+      <thead>
+        <tr class="border-b">
+          <th>Client</th>
+          <th>Amount</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (inv of invoices; track inv.id) {
+          <tr class="border-b">
+            <td>{{ inv.client }}</td>
+            <td>₹{{ inv.amount }}</td>
+            <td>{{ inv.date }}</td>
+            <td class="space-x-2">
+              <button (click)="editInvoice(inv)" class="text-blue-600">Edit</button>
+              <button (click)="deleteInvoice(inv.id)" class="text-red-600">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
